@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Nhiệt độ Lãnh đạo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+
+      /* Ảnh nền */
+      background-image:url('https://i.postimg.cc/6pbYVPGr/Screenshot-20251127-110134-Messenger.jpg'); /* Thay link ảnh nếu muốn */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #quiz-wrapper {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h1, h3 {
+      text-align: center;
+      color: #333;
+      text-shadow: 1px 1px 2px #aaa;
+      margin: 5px 0;
+    }
+
+    .question p {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    label {
+      display: block;
+      margin: 5px 0;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    label:hover {
+      background-color: #ffefc2;
+      transform: scale(1.02);
+    }
+
+    input[type="radio"] { margin-right: 8px; }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #007BFF;
+      color: #fff;
+      transition: background-color 0.3s;
+    }
+
+    button:hover { background-color: #0056b3; }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      color: #fff;
+      transition: all 0.5s ease;
+    }
+
+    @media (max-width: 480px){
+      #quiz-wrapper { width: 95%; padding: 15px; }
+      .question p { font-size: 16px; }
+      label { font-size: 14px; }
+      button { font-size: 14px; padding: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="quiz-wrapper">
+    <h1>🔥 Nhiệt độ Lãnh đạo 🔥</h1>
+    <h3>Bạn sẽ là kiểu lãnh đạo nào💖</h3>
+    <div id="quiz-container"></div>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quiz = [
+      {question:"Câu 1. Khi nhóm gặp mâu thuẫn, bạn thường:", options:[{text:"A. Tổ chức họp ngay, giải quyết thẳng vấn đề.",score:10},{text:"B. Khuyên mọi người cùng bình tĩnh, tìm tiếng nói chung.",score:7},{text:"C. Im lặng quan sát để không làm căng thêm.",score:5},{text:"D. Đợi có người khác đứng ra xử lý.",score:3}]},
+      {question:"Câu 2. Khi deadline sắp đến mà công việc chưa xong:", options:[{text:"A. Phân công lại nhiệm vụ, tự mình giám sát tiến độ.",score:10},{text:"B. Động viên tinh thần cả nhóm, cùng làm hết sức.",score:7},{text:"C. Cố gắng hoàn thành phần mình, còn lại để sau tính.",score:5},{text:"D. Chờ người khác chủ động nhắc hoặc thúc đẩy.",score:3}]},
+      {question:"Câu 3. Bạn thường đóng vai trò gì trong nhóm?", options:[{text:"A. Người dẫn dắt, ra quyết định cuối cùng.",score:10},{text:"B. Người kết nối, tạo không khí tích cực.",score:7},{text:"C. Người hỗ trợ thầm lặng.",score:5},{text:"D. Người theo dõi và góp ý khi cần.",score:3}]},
+      {question:"Câu 4. Khi có ý tưởng mới, bạn sẽ:", options:[{text:"A. Trình bày ngay, thuyết phục mọi người cùng làm.",score:10},{text:"B. Hỏi ý kiến nhóm rồi đề xuất cải tiến.",score:7},{text:"C. Suy nghĩ thêm trước khi nói.",score:5},{text:"D. Để người khác đề xuất trước.",score:3}]},
+      {question:"Câu 5. Bạn cảm thấy thoải mái nhất khi…", options:[{text:"A. Dẫn dắt đội đi đến kết quả cụ thể.",score:10},{text:"B. Làm việc cùng mọi người trong tinh thần vui vẻ.",score:7},{text:"C. Làm phần việc của mình ổn thỏa.",score:5},{text:"D. Quan sát để học hỏi từ người khác.",score:3}]},
+      {question:"Câu 6. Khi kế hoạch bị thay đổi đột ngột, bạn:", options:[{text:"A. Bình tĩnh đưa ra hướng xử lý mới.",score:10},{text:"B. Bàn với nhóm để điều chỉnh chung.",score:7},{text:"C. Làm theo hướng dẫn của nhóm trưởng.",score:5},{text:"D. Cảm thấy bối rối, cần thời gian thích nghi.",score:3}]},
+      {question:"Câu 7. Mọi người trong nhóm nhìn bạn là người…", options:[{text:"A. Quyết đoán và có năng lượng cao.",score:10},{text:"B. Hòa đồng, dễ tạo động lực.",score:7},{text:"C. Điềm tĩnh, làm việc chắc chắn.",score:5},{text:"D. Ít nói nhưng chăm chỉ.",score:3}]},
+      {question:"Câu 8. Nếu nhóm có cơ hội tham gia dự án lớn, bạn sẽ…", options:[{text:"A. Xung phong làm trưởng nhóm.",score:10},{text:"B. Tình nguyện hỗ trợ phần tổ chức.",score:7},{text:"C. Làm tốt nhiệm vụ được giao.",score:5},{text:"D. Đợi xem nhóm có ai nhận trước không.",score:3}]},
+      {question:"Câu 9. Bạn tin rằng lãnh đạo giỏi là người…", options:[{text:"A. Biết ra quyết định đúng lúc.",score:10},{text:"B. Biết lắng nghe và khích lệ.",score:7},{text:"C. Biết làm gương và giữ kỷ luật.",score:5},{text:"D. Biết quan sát, chọn thời điểm hành động.",score:3}]},
+      {question:"Câu 10. Khi đạt thành công, bạn sẽ…", options:[{text:"A. Chia sẻ cảm hứng, tiếp tục đặt mục tiêu mới.",score:10},{text:"B. Cảm ơn mọi người và tổ chức ăn mừng.",score:7},{text:"C. Giữ niềm vui cho riêng mình.",score:5},{text:"D. Nghĩ xem lần sau có nên tham gia nữa không.",score:3}]}
+    ];
+
+    let currentQuestion = 0;
+    let totalScore = 0;
+
+    const container = document.getElementById('quiz-container');
+    const resultDiv = document.getElementById('result');
+
+    function showQuestion(index){
+      const q = quiz[index];
+      container.innerHTML = `
+        <div class="question">
+          <p>${q.question}</p>
+          ${q.options.map(opt => `<label><input type="radio" name="q${index}" value="${opt.score}"> ${opt.text}</label>`).join('')}
+          <button id="next-btn">${index===quiz.length-1?'Xem kết quả':'Tiếp theo'}</button>
+        </div>
+      `;
+      document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    }
+
+    function nextQuestion(){
+      const selected = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+      if(!selected){ alert('Vui lòng chọn 1 đáp án!'); return; }
+
+      totalScore += parseInt(selected.value);
+      currentQuestion++;
+
+      if(currentQuestion < quiz.length){
+        showQuestion(currentQuestion);
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult(){
+      container.style.display='none';
+      let text="", color="";
+      if(totalScore<=40){text="0-40°C: Nhà quan sát👀 – Đang ủ lửa, vẫn đang học hỏi và quan sát."; color="#6EC6FF";}
+      else if(totalScore<=70){text="40–70°C: Nhà kết nối💓 – Truyền cảm hứng, cần rèn thêm kỹ năng ra quyết định."; color="#FFEB7F";}
+      else if(totalScore<=90){text="70–90°C: Nhà tiên phong ✨– Chủ động, có tầm nhìn và sẵn sàng dẫn dắt."; color="#FFA64D";}
+      else{text="90–100°C: Nhà lãnh đạo bẩm sinh💥 – Sinh ra để dẫn dắt và truyền năng lượng."; color="#FF4D4D";}
+      resultDiv.innerHTML = `<h3>Kết quả của bạn:</h3><p>${text}</p>`;
+      resultDiv.style.backgroundColor=color;
+      resultDiv.style.display='block';
+    }
+ showQuestion(currentQuestion);
+  </script>
+</body>
+</html>
